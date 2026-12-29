@@ -7,10 +7,10 @@
 
 [Argument]
 capture = switch,true,tag=抓取开关,desc=打开后，打开京东 App 会自动保存签到要用的 Cookie；抓完可以关掉
-hs_sign = switch,false,tag=hs每日签到,desc=打开后按计划执行hs每日签到
+hs_sign = switch,true,tag=hs每日签到,desc=打开后按计划执行hs每日签到
 sign_bean = switch,true,tag=天天领豆,desc=打开后按计划执行天天领豆
 gua_bean = switch,true,tag=天天刮京豆,desc=打开后按计划执行天天刮京豆
-ms_sign = switch,false,tag=秒送签到,desc=打开后按计划执行秒送签到
+ms_sign = switch,true,tag=秒送签到,desc=打开后按计划执行秒送签到
 qy_sign = switch,true,tag=权益中心签到,desc=打开后按计划执行权益中心签到
 game_sign = switch,false,tag=互动游戏签到,desc=打开后按计划执行互动游戏签到
 plus_box = switch,false,tag=plus天天盲盒,desc=打开后按计划执行plus天天盲盒
