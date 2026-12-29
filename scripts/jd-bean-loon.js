@@ -14,6 +14,15 @@
   var reqText = isRequest ? ($request.url + "&" + ($request.body || "")) : "";
   var isCapture = isRequest && /functionId=(checkInTaskList|checkInTaskDo|findBeanSceneNew)/.test(reqText);
   var isCookie = isRequest && !isCapture && /appid=home-marketing/.test(reqText);
+  if (isRequest) {
+    // 诊断: 记录见过的 functionId 名称(不含参数值)，排查抓不到参数时用
+    try {
+      var m = reqText.match(/functionId=([A-Za-z0-9_.]+)/);
+      var seen = JSON.parse($persistentStore.read("jd_seen_fns_v1") || "[]");
+      var name = m ? m[1] : "(none:" + ($request.body ? "body" + $request.body.length : "nobody") + ")";
+      if (seen.indexOf(name) < 0) { seen.push(name); $persistentStore.write(JSON.stringify(seen.slice(-60)), "jd_seen_fns_v1"); }
+    } catch (e) {}
+  }
   if (isRequest && !isCapture && !isCookie) { $done({}); return; }
   var CACHE_KEY = isCapture ? "jd_checkin_capture_code_cache_v1" : (isRequest ? "jd_bean_cookie_code_cache_v1" : "jd_bean_checkin_code_cache_v1");
   var CODE_URL = isCapture ? CAPTURE_URL : (isRequest ? COOKIE_URL : TASK_URL);
