@@ -1,14 +1,18 @@
-// 京东京豆签到 Loon 适配层
+// 京东京豆签到+任务 Loon 适配层
 // 原脚本: weiyongling/weiyongling.github.io qx/jd_jjg (Quantumult X)
 // 把 QX 的 $task/$prefs/$notify 映射到 Loon 接口，再加载原脚本执行。
-// 请求模式(家居馆活动页抓 Cookie)加载 jd_jjg_cookie.js，定时/手动模式加载 jd_bean_sign.js。
+// 京豆任务页请求(checkInTask*)加载 jd_checkin_capture.js 抓参数，
+// 家居馆请求加载 jd_jjg_cookie.js 抓 Cookie，定时/手动加载 jd_bean_checkin.js 做签到+任务。
+// 注: jd_bean_sign.js 签到接口缺 h5st 会 S109 风控，故改用 checkInTask 渠道。
 
 (function () {
   var COOKIE_URL = "https://raw.githubusercontent.com/weiyongling/weiyongling.github.io/main/qx/jd_jjg/jd_jjg_cookie.js";
-  var SIGN_URL = "https://raw.githubusercontent.com/weiyongling/weiyongling.github.io/main/qx/jd_jjg/jd_bean_sign.js";
+  var CAPTURE_URL = "https://raw.githubusercontent.com/weiyongling/weiyongling.github.io/main/qx/jd_jjg/jd_checkin_capture.js";
+  var TASK_URL = "https://raw.githubusercontent.com/weiyongling/weiyongling.github.io/main/qx/jd_jjg/jd_bean_checkin.js";
   var isRequest = typeof $request !== "undefined" && $request && $request.url;
-  var CACHE_KEY = isRequest ? "jd_bean_cookie_code_cache_v1" : "jd_bean_sign_code_cache_v1";
-  var CODE_URL = isRequest ? COOKIE_URL : SIGN_URL;
+  var isCapture = isRequest && /functionId=(checkInTaskList|checkInTaskDo|findBeanSceneNew)/.test($request.url);
+  var CACHE_KEY = isCapture ? "jd_checkin_capture_code_cache_v1" : (isRequest ? "jd_bean_cookie_code_cache_v1" : "jd_bean_checkin_code_cache_v1");
+  var CODE_URL = isCapture ? CAPTURE_URL : (isRequest ? COOKIE_URL : TASK_URL);
 
   if (typeof $prefs === "undefined") {
     globalThis.$prefs = {
@@ -66,7 +70,7 @@
   }
   function fetchCode(cb) {
     $httpClient.get({ url: CODE_URL, timeout: 20000 }, function (err, resp, data) {
-      if (err || !data || data.indexOf("jd_jjg_cookie_v1") === -1) { cb(null); return; }
+      if (err || !data || (data.indexOf("jd_jjg_cookie_v1") === -1 && data.indexOf("jd_checkin_cfg_v1") === -1)) { cb(null); return; }
       try { $persistentStore.write(data, CACHE_KEY); } catch (e) {}
       cb(data);
     });
