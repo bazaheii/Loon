@@ -1,16 +1,16 @@
 #!name=京东京豆签到
-#!desc=QX 版京豆签到+任务转 Loon(原作者 weiyongling):checkInTask 渠道,每日 08:30 自动签到+浏览任务。首次使用打开京东 App 进「京豆任务」页一次抓参数,等通知。京东流量需走 DIRECT/国内 IP。
+#!desc=QX 版京豆签到+任务转 Loon(原作者 weiyongling):每日 08:30 自动签到+早安豆+浏览任务,京东请求强制直连。首次使用打开京东 App 进「京东家居馆」活动页一次抓 Cookie,等通知。
 #!author=weiyongling
 #!homepage=https://github.com/weiyongling/weiyongling.github.io/tree/main/qx/jd_jjg
 #!tag=京东签到
 
 [Argument]
-capture = switch,true,tag=抓取参数
+capture = switch,true,tag=抓取Cookie
 
 [Script]
-request if ${url} ~= /^https?:\/\/api\.m\.jd\.com\/(client\.action|api)/i then script("https://raw.githubusercontent.com/bazaheii/loon/068d09e1fced8f068ad3e5f85871486123cb80eb/scripts/jd-bean-loon.js") with tag="京豆任务参数", requires_body=true, enable=${capture}
-cron "30 8 * * *" then script("https://raw.githubusercontent.com/bazaheii/loon/068d09e1fced8f068ad3e5f85871486123cb80eb/scripts/jd-bean-loon.js") with tag="京东京豆签到任务", timeout=360
-generic then script("https://raw.githubusercontent.com/bazaheii/loon/068d09e1fced8f068ad3e5f85871486123cb80eb/scripts/jd-bean-loon.js") with tag="京东京豆签到任务手动", timeout=360
+request if ${url} ~= /^https?:\/\/api\.m\.jd\.com\/(client\.action|api)/i then script("https://raw.githubusercontent.com/bazaheii/loon/main/scripts/jd-bean-loon.js") with tag="京东 Cookie", requires_body=true, enable=${capture}
+cron "30 8 * * *" then script("https://raw.githubusercontent.com/bazaheii/loon/main/scripts/jd-bean-loon.js") with tag="京东京豆签到任务", timeout=420
+generic then script("https://raw.githubusercontent.com/bazaheii/loon/main/scripts/jd-bean-loon.js") with tag="京东京豆签到任务手动", timeout=420
 
 [MITM]
 hostname = api.m.jd.com
