@@ -1,0 +1,18 @@
+#!name=网易云签到与云贝任务
+#!desc=从 Paperclip 签到合集提取:云贝签到、VIP签到、听歌/浏览/分享任务、红包雨、免费抽奖、预约领云贝,每天9:05/13:05/17:05/21:05/23:05运行。抓取:打开网易云音乐App进「云贝中心」,收到Cookie获取成功后可在插件参数里关掉抓取开关。
+#!author=MaYIHEI
+#!homepage=https://github.com/MaYIHEI/paperclip/tree/main/app/netease
+#!icon=https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/netease.png
+#!tag=网易云签到
+
+[Argument]
+capture = switch,true,tag=抓取Cookie
+merge = switch,false,tag=静默模式
+
+[Script]
+request if ${url} ~= /^https:\/\/interface3\.music\.163\.com\/x?eapi\/new\/yunbei\/task\/list\/all/i then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/netease/netease.js") with tag="网易云 Cookie", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/netease.png", enable=${capture}
+cron "5 9,13,17,21,23 * * *" then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/netease/netease.js", {${merge}}) with tag="网易云签到", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/netease.png", timeout=180
+generic then script("https://raw.githubusercontent.com/MaYIHEI/paperclip/refs/heads/main/app/netease/netease.js", {${merge}}) with tag="网易云签到手动", img_url="https://raw.githubusercontent.com/MaYIHEI/pin/refs/heads/main/app/netease.png", timeout=180
+
+[MITM]
+hostname = interface3.music.163.com
