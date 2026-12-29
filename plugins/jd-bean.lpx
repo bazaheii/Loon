@@ -8,9 +8,9 @@
 capture = switch,true,tag=抓取参数
 
 [Script]
-request if ${url} ~= /^https?:\/\/api\.m\.jd\.com\/(client\.action|api)/i then script("https://raw.githubusercontent.com/bazaheii/loon/main/scripts/jd-bean-loon.js") with tag="京豆任务参数", requires_body=true, enable=${capture}
-cron "30 8 * * *" then script("https://raw.githubusercontent.com/bazaheii/loon/main/scripts/jd-bean-loon.js") with tag="京东京豆签到任务", timeout=360
-generic then script("https://raw.githubusercontent.com/bazaheii/loon/main/scripts/jd-bean-loon.js") with tag="京东京豆签到任务手动", timeout=360
+request if ${url} ~= /^https?:\/\/api\.m\.jd\.com\/(client\.action|api)/i then script("https://raw.githubusercontent.com/bazaheii/loon/main/scripts/jd-bean-loon.js?v=20261229b") with tag="京豆任务参数", requires_body=true, enable=${capture}
+cron "30 8 * * *" then script("https://raw.githubusercontent.com/bazaheii/loon/main/scripts/jd-bean-loon.js?v=20261229b") with tag="京东京豆签到任务", timeout=360
+generic then script("https://raw.githubusercontent.com/bazaheii/loon/main/scripts/jd-bean-loon.js?v=20261229b") with tag="京东京豆签到任务手动", timeout=360
 
 [MITM]
 hostname = api.m.jd.com
