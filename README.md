@@ -9,6 +9,7 @@
 | 美团去广告修复版 | 基于 ZenmoFeiShi/Qx MT.snippet，移除了会弄坏订单页的 httpdns 拦截，保留 IP 拦截。代价：美团搜索热搜保留 | `https://raw.githubusercontent.com/bazaheii/loon/main/plugins/MeituanFixed.lpx` |
 | 网易云签到与云贝任务 | 从 MaYIHEI/paperclip 签到合集提取的独立版：云贝/VIP 签到、听歌/浏览/分享任务、红包雨、抽奖、预约领云贝。首次使用打开网易云音乐 App 进「云贝中心」抓 Cookie | `https://raw.githubusercontent.com/bazaheii/loon/main/plugins/netease-checkin.lpx` |
 | 高德地图签到修复版 | 活动换期修复版：每天 9:10 打车签到 + 成长值。首次使用打开高德地图 App → 打车 →「福利中心」抓 Cookie | `https://raw.githubusercontent.com/bazaheii/loon/main/plugins/amap-fixed.lpx` |
+| 淘金币签到 | QX 版转 Loon（原作者 weiyongling）：抓 h5api Cookie 后 H5 接口每日签到，任务开关默认关。首次使用打开手机淘宝进「淘金币」页面抓 Cookie | `https://raw.githubusercontent.com/bazaheii/loon/main/plugins/taojinbi.lpx` |
 | 星星充电签到与任务 | Loon 适配 ZenmoFeiShi/Qx XXCD.js（小程序版）：星积分签到 + 任务奖励，CK 自动获取与刷新。首次使用打开星星充电小程序进「星积分」页面抓 CK | `https://raw.githubusercontent.com/bazaheii/loon/main/plugins/XXCD.lpx` |
 
 ## 脚本

@@ -1,0 +1,17 @@
+#!name=淘金币签到
+#!desc=QX 版淘金币签到转 Loon(原作者 weiyongling):抓 h5api Cookie 后用 H5 接口每日签到。首次使用打开手机淘宝进「淘金币」页面,等 cookie 获取成功通知。任务开关默认关,只签到;打开后还会自动做任务领奖,有风控风险,慎开。
+#!author=weiyongling
+#!homepage=https://github.com/weiyongling/weiyongling.github.io/tree/main/qx/taojinbi
+#!tag=淘金币签到
+
+[Argument]
+capture = switch,true,tag=抓取Cookie
+tasks = switch,false,tag=自动做任务
+
+[Script]
+request if ${url} ~= /^https?:\/\/h5api\.m\.taobao\.com\/h5\/mtop\./i then script("https://raw.githubusercontent.com/bazaheii/loon/main/scripts/taojinbi-loon.js") with tag="淘金币 Cookie", enable=${capture}
+cron "20 10 * * *" then script("https://raw.githubusercontent.com/bazaheii/loon/main/scripts/taojinbi-loon.js", {${tasks}}) with tag="淘金币签到", timeout=180
+generic then script("https://raw.githubusercontent.com/bazaheii/loon/main/scripts/taojinbi-loon.js", {${tasks}}) with tag="淘金币签到手动", timeout=180
+
+[MITM]
+hostname = h5api.m.taobao.com, pages-fast.m.taobao.com
