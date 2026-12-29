@@ -86,14 +86,45 @@
   var cache = null;
   try { cache = $persistentStore.read(CACHE_KEY); } catch (e) {}
 
+  // Safari 抓到的 Cookie 可能没有 _m_h5_tk，先发一次无签名 mtop 请求换取 token 并存回
+  function ensureToken(cb) {
+    var KEY = "tb_taojinbi_cookie_v1";
+    var cookie = "";
+    try { cookie = $persistentStore.read(KEY) || ""; } catch (e) {}
+    if (!cookie || cookie.indexOf("_m_h5_tk=") >= 0) { cb(); return; }
+    var url = "https://h5api.m.taobao.com/h5/mtop.coingame.sign.calendar.pure.pc/1.0/?jsv=2.5.1&appKey=12574478&t=" + Date.now() +
+      "&api=mtop.coingame.sign.calendar.pure.pc&v=1.0&dataType=jsonp&callback=mtopjsonp1&data=" +
+      encodeURIComponent(JSON.stringify({ bizCode: "taoCoin", subBizCode: "coinTown" }));
+    $httpClient.get({
+      url: url, timeout: 20000,
+      headers: { Cookie: cookie, referer: "https://huodong.taobao.com/", "user-agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1" }
+    }, function (err, resp, data) {
+      try {
+        var headers = (resp && resp.headers) || {};
+        var sc = Object.keys(headers).filter(function (k) { return k.toLowerCase() === "set-cookie"; })
+          .map(function (k) { return headers[k]; }).join(" ; ");
+        var tk = (sc.match(/_m_h5_tk=([^;]+)/) || [])[1];
+        var te = (sc.match(/_m_h5_tk_enc=([^;]+)/) || [])[1];
+        if (tk) {
+          cookie = cookie.replace(/;?\s*_m_h5_tk(_enc)?=[^;]*/g, "") + "; _m_h5_tk=" + tk + (te ? "; _m_h5_tk_enc=" + te : "");
+          $persistentStore.write(cookie, KEY);
+          console.log("[tb-loon] 已换取 _m_h5_tk");
+        }
+      } catch (e) {}
+      cb();
+    });
+  }
+
   if (isRequest) {
     if (cache) { run(cache); return; }
     fetchCode(function (code) { code ? run(code) : fail("原脚本下载失败"); });
   } else {
-    fetchCode(function (code) {
-      if (code) { run(code); return; }
-      if (cache) { run(cache); return; }
-      fail("原脚本下载失败且无缓存");
+    ensureToken(function () {
+      fetchCode(function (code) {
+        if (code) { run(code); return; }
+        if (cache) { run(cache); return; }
+        fail("原脚本下载失败且无缓存");
+      });
     });
   }
 })();
