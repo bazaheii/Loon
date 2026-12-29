@@ -10,7 +10,11 @@
   var CAPTURE_URL = "https://raw.githubusercontent.com/weiyongling/weiyongling.github.io/main/qx/jd_jjg/jd_checkin_capture.js";
   var TASK_URL = "https://raw.githubusercontent.com/weiyongling/weiyongling.github.io/main/qx/jd_jjg/jd_bean_checkin.js";
   var isRequest = typeof $request !== "undefined" && $request && $request.url;
-  var isCapture = isRequest && /functionId=(checkInTaskList|checkInTaskDo|findBeanSceneNew)/.test($request.url);
+  // 京东把 functionId 放在请求体里，网址上没有，需连 body 一起判断
+  var reqText = isRequest ? ($request.url + "&" + ($request.body || "")) : "";
+  var isCapture = isRequest && /functionId=(checkInTaskList|checkInTaskDo|findBeanSceneNew)/.test(reqText);
+  var isCookie = isRequest && !isCapture && /appid=home-marketing/.test(reqText);
+  if (isRequest && !isCapture && !isCookie) { $done({}); return; }
   var CACHE_KEY = isCapture ? "jd_checkin_capture_code_cache_v1" : (isRequest ? "jd_bean_cookie_code_cache_v1" : "jd_bean_checkin_code_cache_v1");
   var CODE_URL = isCapture ? CAPTURE_URL : (isRequest ? COOKIE_URL : TASK_URL);
 
