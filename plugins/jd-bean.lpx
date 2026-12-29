@@ -1,0 +1,16 @@
+#!name=京东京豆签到
+#!desc=QX 版京豆签到转 Loon(原作者 weiyongling):每日 00:05 自动签到领京豆。首次使用打开京东 App 进「京东家居馆」活动页一次抓 Cookie,等通知。京东流量需走 DIRECT/国内 IP,海外 IP 会被风控(S109)。
+#!author=weiyongling
+#!homepage=https://github.com/weiyongling/weiyongling.github.io/tree/main/qx/jd_jjg
+#!tag=京东签到
+
+[Argument]
+capture = switch,true,tag=抓取Cookie
+
+[Script]
+request if ${url} ~= /^https?:\/\/api\.m\.jd\.com\/.*appid=home-marketing/i then script("https://raw.githubusercontent.com/bazaheii/loon/main/scripts/jd-bean-loon.js") with tag="京东 Cookie", enable=${capture}
+cron "5 0 * * *" then script("https://raw.githubusercontent.com/bazaheii/loon/main/scripts/jd-bean-loon.js") with tag="京东京豆签到", timeout=120
+generic then script("https://raw.githubusercontent.com/bazaheii/loon/main/scripts/jd-bean-loon.js") with tag="京东京豆签到手动", timeout=120
+
+[MITM]
+hostname = api.m.jd.com
