@@ -8,9 +8,9 @@
 capture = switch,true,tag=抓取Cookie
 
 [Script]
-request if ${url} ~= /^https?:\/\/api\.m\.jd\.com\/(client\.action|api)/i then script("https://raw.githubusercontent.com/bazaheii/loon/main/scripts/jd-bean-loon.js") with tag="京东 Cookie", requires_body=true, enable=${capture}
-cron "30 8 * * *" then script("https://raw.githubusercontent.com/bazaheii/loon/main/scripts/jd-bean-loon.js") with tag="京东京豆签到任务", timeout=420
-generic then script("https://raw.githubusercontent.com/bazaheii/loon/main/scripts/jd-bean-loon.js") with tag="京东京豆签到任务手动", timeout=420
+request if ${url} ~= /^https?:\/\/api\.m\.jd\.com\/(client\.action|api)/i then script("https://raw.githubusercontent.com/bazaheii/loon/74e1d10f0b6b5f8b58b1dcfd4f498d2e952014c9/scripts/jd-bean-loon.js") with tag="京东 Cookie", requires_body=true, enable=${capture}
+cron "30 8 * * *" then script("https://raw.githubusercontent.com/bazaheii/loon/74e1d10f0b6b5f8b58b1dcfd4f498d2e952014c9/scripts/jd-bean-loon.js") with tag="京东京豆签到任务", timeout=420
+generic then script("https://raw.githubusercontent.com/bazaheii/loon/74e1d10f0b6b5f8b58b1dcfd4f498d2e952014c9/scripts/jd-bean-loon.js") with tag="京东京豆签到任务手动", timeout=420
 
 [MITM]
 hostname = api.m.jd.com
