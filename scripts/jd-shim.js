@@ -22,7 +22,7 @@
       if (typeof opts === "string") opts = { url: opts };
       opts = opts || {};
       if (!opts.timeout || opts.timeout < 1000) opts.timeout = 30000;
-      if (/jd\.com/.test(opts.url || "")) opts.node = "DIRECT";
+      if (/(jd\.com|jd\.hk|360buyimg\.com|jdpay\.com)/.test(opts.url || "")) opts.node = "DIRECT";
       var host = (opts.url || "").replace(/^https?:\/\//, "").split("/")[0];
       console.log("[qx-shim] 请求 " + m.toUpperCase() + " " + host);
       return orig(opts, function (err, resp, data) {
