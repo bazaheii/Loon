@@ -7,7 +7,7 @@
 capture = switch,true,tag=抓取凭证
 
 [Script]
-request if ${url} ~= /^https:\/\/game\.meituan\.com\/coin-home\//i then script("https://raw.githubusercontent.com/bazaheii/loon/main/scripts/meituan-coin-loon.js") with tag="美团币获取凭证", enable=${capture}
+request if ${url} ~= /^https:\/\/game\.meituan\.com\//i then script("https://raw.githubusercontent.com/bazaheii/loon/main/scripts/meituan-coin-loon.js") with tag="美团币获取凭证", enable=${capture}
 cron "40 8 * * *" then script("https://raw.githubusercontent.com/bazaheii/loon/main/scripts/meituan-coin-loon.js") with tag="美团币签到", timeout=120
 generic then script("https://raw.githubusercontent.com/bazaheii/loon/main/scripts/meituan-coin-loon.js") with tag="美团币签到手动", timeout=120
 
