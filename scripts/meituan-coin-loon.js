@@ -31,6 +31,17 @@
           notify("美团币抓取诊断", $request.url.split("?")[0].slice(0, 80), "header keys: " + Object.keys(lower).join(",").slice(0, 300));
         }
       }
+      if (lower["cookie"]) $persistentStore.write(lower["cookie"], KEY + "_cookie");
+      if (/cube\.meituan\.com|member\.meituan\.com/.test($request.url)) {
+        var body = String($request.body || "").replace(/[A-Za-z0-9_\-]{24,}/g, "<redacted>").slice(0, 500);
+        console.log("MTDIAG " + $request.url.split("?")[0] + " keys=" + Object.keys(lower).join(",") + " body=" + body);
+        var diagKey = KEY + "_cube_diag";
+        var prev = $persistentStore.read(diagKey) || "";
+        if (prev.indexOf($request.url.split("?")[0]) < 0) {
+          $persistentStore.write(prev + $request.url.split("?")[0] + "\n", diagKey);
+          notify("成长值诊断", $request.url.split("?")[0].slice(0, 80), "keys: " + Object.keys(lower).join(",").slice(0, 200) + "\nbody: " + body.slice(0, 300));
+        }
+      }
       if (token && uid) {
         var old = null;
         try { old = JSON.parse($persistentStore.read(KEY) || "null"); } catch (e) {}
