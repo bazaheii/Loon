@@ -74,7 +74,7 @@
         "&token=" + encodeURIComponent(acct.token) +
         "&userid=" + encodeURIComponent(acct.uid) +
         "&p_appid=10&version_name=" + APP_VERSION;
-      $httpClient.post({ url: url, headers: headers(), body: JSON.stringify(body), node: "DIRECT", timeout: 20 },
+      $httpClient.post({ url: url, headers: headers(), body: JSON.stringify(body), node: "DIRECT" },
         function (err, resp, data) {
           if (err) { resolve({ code: -1, msg: String(err) }); return; }
           try { resolve(JSON.parse(data)); } catch (e) { resolve({ code: -1, msg: "non-json http=" + (resp && resp.status) }); }
@@ -145,6 +145,7 @@
     } catch (e) {
       lines.push("异常: " + e);
     }
+    console.log(lines.join("\n"));
     notify("美团币签到", "", lines.join("\n"));
     $done();
   })();
