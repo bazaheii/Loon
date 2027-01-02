@@ -1,0 +1,15 @@
+#!name=美团币签到
+#!desc=美团币中心每日任务(浏览任务+明日奖励),打开美团进币中心抓凭证,每天08:40自动跑,请求直连。来源 zephyr-xiao/qinglong-script
+#!author=bazaheii
+#!tag=美团签到
+
+[Argument]
+capture = switch,true,tag=抓取凭证
+
+[Script]
+request if ${url} ~= /^https:\/\/game\.meituan\.com\/coin-home\//i then script("https://raw.githubusercontent.com/bazaheii/loon/main/scripts/meituan-coin-loon.js") with tag="美团币获取凭证", enable=${capture}
+cron "40 8 * * *" then script("https://raw.githubusercontent.com/bazaheii/loon/main/scripts/meituan-coin-loon.js") with tag="美团币签到", timeout=120
+generic then script("https://raw.githubusercontent.com/bazaheii/loon/main/scripts/meituan-coin-loon.js") with tag="美团币签到手动", timeout=120
+
+[MITM]
+hostname = game.meituan.com
