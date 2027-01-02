@@ -7,9 +7,9 @@
 capture = switch,true,tag=抓取凭证
 
 [Script]
-request if ${url} ~= /^https:\/\/(game|apimobile|web|oneservice)\.meituan\.com\//i then script("https://raw.githubusercontent.com/bazaheii/loon/93b109ca45b6d580bf84412ad3137a807b5088b9/scripts/meituan-coin-loon.js") with tag="美团币获取凭证", enable=${capture}
-cron "40 8 * * *" then script("https://raw.githubusercontent.com/bazaheii/loon/93b109ca45b6d580bf84412ad3137a807b5088b9/scripts/meituan-coin-loon.js") with tag="美团币签到", timeout=120
-generic then script("https://raw.githubusercontent.com/bazaheii/loon/93b109ca45b6d580bf84412ad3137a807b5088b9/scripts/meituan-coin-loon.js") with tag="美团币签到手动", timeout=120
+request if ${url} ~= /^https:\/\/(game|apimobile|web|oneservice)\.meituan\.com\//i then script("https://raw.githubusercontent.com/bazaheii/loon/08e851d0877072f00d40ad3ab40a7d1b52690562/scripts/meituan-coin-loon.js") with tag="美团币获取凭证", enable=${capture}
+cron "40 8 * * *" then script("https://raw.githubusercontent.com/bazaheii/loon/08e851d0877072f00d40ad3ab40a7d1b52690562/scripts/meituan-coin-loon.js") with tag="美团币签到", timeout=120
+generic then script("https://raw.githubusercontent.com/bazaheii/loon/08e851d0877072f00d40ad3ab40a7d1b52690562/scripts/meituan-coin-loon.js") with tag="美团币签到手动", timeout=120
 
 [MITM]
 hostname = game.meituan.com, apimobile.meituan.com, web.meituan.com, oneservice.meituan.com
