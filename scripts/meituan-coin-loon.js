@@ -24,6 +24,13 @@
       var token = lower["token"] || q["token"] || "";
       var uid = lower["userid"] || lower["csecuserid"] || q["userid"] || "";
       var uuid = lower["csecuuid"] || q["uuid"] || "";
+      if (!token || !uid) {
+        var seen = $persistentStore.read(KEY + "_diag");
+        if (!seen) {
+          $persistentStore.write("1", KEY + "_diag");
+          notify("美团币抓取诊断", $request.url.split("?")[0].slice(0, 80), "header keys: " + Object.keys(lower).join(",").slice(0, 300));
+        }
+      }
       if (token && uid) {
         var old = null;
         try { old = JSON.parse($persistentStore.read(KEY) || "null"); } catch (e) {}
